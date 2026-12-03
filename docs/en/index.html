@@ -147,6 +147,9 @@
             <span class="rocker"><span class="rocker-knob"></span></span>
             <span class="led"></span>
             <span class="engraved small">ALL PROCS</span>
+            <span class="rocker" style="margin-left:10px;"><span class="rocker-knob"></span></span>
+            <span class="led"></span>
+            <span class="engraved small">LOGIN</span>
             <span class="spacer"></span>
             <span class="hw text"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 3 15h18z"/><rect x="3" y="17.5" width="18" height="3" rx="1"/></svg><span class="engraved small">QUIT</span></span>
           </div>
@@ -161,7 +164,7 @@
 
           <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
             <h3><span class="lcd" style="font-size:12px;">:5173</span>Click the port to open it</h3>
-            <p>Click the port display to open <code>localhost:&lt;port&gt;</code>, or reveal the project folder in Finder.</p>
+            <p>Click the port display to open <code>localhost:&lt;port&gt;</code>. Right-click it to copy the address — including the network address (<code>192.168.x.x:&lt;port&gt;</code>) for testing on a phone on the same Wi-Fi.</p>
           </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
 
           <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
@@ -171,7 +174,7 @@
 
           <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
             <h3><span class="led on green blink"></span>Always up to date</h3>
-            <p>Rescans in the background when you open the panel and every 3 seconds. No Dock icon — it stays quietly in the menu bar.</p>
+            <p>Rescans in the background when you open the panel and every 3 seconds. No Dock icon — it stays quietly in the menu bar, and the <b>LOGIN</b> switch launches it when you log in.</p>
           </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
         </div>
       </div>
@@ -196,13 +199,13 @@
         <p class="section-sub">macOS 14 Sonoma or later, on Apple Silicon and Intel.</p>
         <h3>With Homebrew</h3>
         <pre><code>brew install --cask silqwer/tap/devservers</code></pre>
-        <p>It opens right away with no security warning. Update with <code>brew upgrade --cask devservers</code> — the upgrade quits the app, so open it again afterwards. To launch it at login, add it under <b>System Settings → General → Login Items</b>.</p>
+        <p>It opens right away with no security warning. Update with <code>brew upgrade --cask devservers</code> — the upgrade quits the app, so open it again afterwards. To launch it at login, turn on the <b>LOGIN</b> switch at the bottom of the panel.</p>
         <h3>Manual download</h3>
         <ol class="steps">
           <li><p>Download <a href="https://github.com/silqwer/devservers/releases/latest/download/DevServers.zip"><b>DevServers.zip</b></a> and unzip it.</p></li>
           <li><p>Move <code>DevServers.app</code> to your <b>Applications</b> folder.</p></li>
           <li><p>Open it. On first launch macOS asks you to confirm an app downloaded from the internet — click <b>Open</b>.</p></li>
-          <li><p>That's it once the rack icon appears in your menu bar. To launch it at login, add it under <b>System Settings → General → Login Items</b>.</p></li>
+          <li><p>That's it once the rack icon appears in your menu bar. To launch it at login, turn on the <b>LOGIN</b> switch at the bottom of the panel.</p></li>
         </ol>
         <div class="note">
           <b>Safe to use.</b> It's signed with a Developer ID and notarized by Apple, so there's no "unidentified developer" warning. Because it has to inspect and stop other processes, it doesn't use App Sandbox — which is why it's distributed directly instead of through the Mac App Store. All the code is public on GitHub.

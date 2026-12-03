@@ -147,6 +147,9 @@
             <span class="rocker"><span class="rocker-knob"></span></span>
             <span class="led"></span>
             <span class="engraved small">ALL PROCS</span>
+            <span class="rocker" style="margin-left:10px;"><span class="rocker-knob"></span></span>
+            <span class="led"></span>
+            <span class="engraved small">LOGIN</span>
             <span class="spacer"></span>
             <span class="hw text"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 3 15h18z"/><rect x="3" y="17.5" width="18" height="3" rx="1"/></svg><span class="engraved small">QUIT</span></span>
           </div>
@@ -161,7 +164,7 @@
 
           <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
             <h3><span class="lcd" style="font-size:12px;">:5173</span>포트를 누르면 브라우저로</h3>
-            <p>포트 LCD를 누르면 <code>localhost:포트</code>가 열려요. Finder에서 프로젝트 폴더 열기도 한 번에.</p>
+            <p>포트 LCD를 누르면 <code>localhost:포트</code>가 열려요. 오른쪽 클릭하면 주소를 복사하고, 같은 Wi-Fi의 폰에서 열 네트워크 주소(<code>192.168.x.x:포트</code>)도 복사할 수 있어요.</p>
           </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
 
           <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
@@ -171,7 +174,7 @@
 
           <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
             <h3><span class="led on green blink"></span>항상 최신 상태</h3>
-            <p>메뉴를 열 때와 3초마다 백그라운드에서 다시 스캔해요. Dock 아이콘 없이 메뉴바에만 조용히 있어요.</p>
+            <p>메뉴를 열 때와 3초마다 백그라운드에서 다시 스캔해요. Dock 아이콘 없이 메뉴바에만 조용히 있고, <b>LOGIN</b> 스위치를 켜면 로그인할 때 자동으로 켜져요.</p>
           </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
         </div>
       </div>
@@ -196,13 +199,13 @@
         <p class="section-sub">macOS 14 Sonoma 이상, Apple Silicon · Intel 모두 지원해요.</p>
         <h3>Homebrew로 설치</h3>
         <pre><code>brew install --cask silqwer/tap/devservers</code></pre>
-        <p>보안 경고 없이 바로 실행돼요. 업데이트는 <code>brew upgrade --cask devservers</code> — 업데이트 중에 앱이 종료되니 끝나면 다시 열어 주세요. 로그인할 때 자동으로 켜려면 <b>시스템 설정 → 일반 → 로그인 항목</b>에 추가하세요.</p>
+        <p>보안 경고 없이 바로 실행돼요. 업데이트는 <code>brew upgrade --cask devservers</code> — 업데이트 중에 앱이 종료되니 끝나면 다시 열어 주세요. 로그인할 때 자동으로 켜려면 패널 아래쪽 <b>LOGIN</b> 스위치를 켜세요.</p>
         <h3>직접 내려받기</h3>
         <ol class="steps">
           <li><p><a href="https://github.com/silqwer/devservers/releases/latest/download/DevServers.zip"><b>DevServers.zip</b></a>을 내려받아 압축을 풀어요.</p></li>
           <li><p><code>DevServers.app</code>을 <b>응용 프로그램</b> 폴더로 옮겨요.</p></li>
           <li><p>앱을 실행해요. 처음 한 번은 "인터넷에서 다운로드한 앱"이라는 확인 창이 뜨는데, <b>열기</b>를 누르면 돼요.</p></li>
-          <li><p>메뉴바에 랙 아이콘이 나타나면 끝. 로그인할 때 자동으로 켜려면 <b>시스템 설정 → 일반 → 로그인 항목</b>에 추가하세요.</p></li>
+          <li><p>메뉴바에 랙 아이콘이 나타나면 끝. 로그인할 때 자동으로 켜려면 패널 아래쪽 <b>LOGIN</b> 스위치를 켜세요.</p></li>
         </ol>
         <div class="note">
           <b>안심하고 쓰셔도 돼요.</b> Developer ID로 서명하고 Apple 공증을 받아서 "확인되지 않은 개발자" 경고가 뜨지 않아요. 다른 프로세스를 조회하고 종료해야 해서 App Sandbox는 쓰지 않고, 그래서 Mac App Store 대신 직접 배포해요. 코드는 모두 GitHub에 공개되어 있어요.

@@ -1,0 +1,31 @@
+/* パネル上部 */
+"Refresh" = "再読み込み";
+"Stop all" = "すべて停止";
+"Stop every server" = "すべてのサーバーを停止";
+
+/* すべて停止の確認 */
+"Stop all servers (%lld)?" = "%lld 個のサーバーをすべて停止しますか？";
+"Cancel" = "キャンセル";
+"Stop all servers" = "すべて停止";
+
+/* 空きスロット */
+"EMPTY SLOT · No listening processes" = "EMPTY SLOT · LISTEN 中のプロセスなし";
+"EMPTY SLOT · No node servers running" = "EMPTY SLOT · 起動中の node サーバーなし";
+
+/* 下部 */
+"Also show processes that aren't node" = "node 以外のプロセスもすべて表示";
+"Launch DevServers when you log in" = "ログイン時に DevServers を自動で起動";
+"Turned off in System Settings › Login Items · click to allow it there" = "システム設定 › ログイン項目でオフになっています · クリックするとその画面で許可できます";
+"Language" = "言語";
+"System language" = "システムの言語";
+"Quit DevServers (⌘Q) · running servers keep running" = "DevServers を終了 (⌘Q) · 起動中のサーバーはそのまま動き続けます";
+
+/* サーバー行 */
+"Open http://localhost:%@\nRight-click to copy the address" = "http://localhost:%@ を開く\n右クリックでアドレスをコピー";
+
+/* ポートの右クリックメニュー */
+"Copy %@" = "%@ をコピー";
+"Network address unavailable · listening on localhost only (start with --host)" = "ネットワークアドレスなし · localhost でのみ待ち受け中（--host を付けて起動してください）";
+"Open in browser" = "ブラウザで開く";
+"Reveal in Finder\n%@" = "Finder で表示\n%@";
+"Stop server" = "サーバーを停止";

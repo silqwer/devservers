@@ -1,0 +1,31 @@
+/* 面板上方 */
+"Refresh" = "重新整理";
+"Stop all" = "全部停止";
+"Stop every server" = "停止所有伺服器";
+
+/* 全部停止確認 */
+"Stop all servers (%lld)?" = "要停止全部 %lld 個伺服器嗎？";
+"Cancel" = "取消";
+"Stop all servers" = "全部停止";
+
+/* 空插槽 */
+"EMPTY SLOT · No listening processes" = "EMPTY SLOT · 沒有正在監聽的處理程序";
+"EMPTY SLOT · No node servers running" = "EMPTY SLOT · 沒有執行中的 node 伺服器";
+
+/* 下方 */
+"Also show processes that aren't node" = "也顯示 node 以外的所有處理程序";
+"Launch DevServers when you log in" = "登入時自動啟動 DevServers";
+"Turned off in System Settings › Login Items · click to allow it there" = "已在「系統設定 › 登入項目」中關閉 · 點一下即可在該畫面允許";
+"Language" = "語言";
+"System language" = "系統語言";
+"Quit DevServers (⌘Q) · running servers keep running" = "結束 DevServers (⌘Q) · 執行中的伺服器會繼續執行";
+
+/* 伺服器列 */
+"Open http://localhost:%@\nRight-click to copy the address" = "開啟 http://localhost:%@\n按右鍵可拷貝網址";
+
+/* 連接埠右鍵選單 */
+"Copy %@" = "拷貝 %@";
+"Network address unavailable · listening on localhost only (start with --host)" = "沒有網路位址 · 僅在 localhost 上監聽（請加上 --host 啟動）";
+"Open in browser" = "在瀏覽器中開啟";
+"Reveal in Finder\n%@" = "在 Finder 中顯示\n%@";
+"Stop server" = "停止伺服器";

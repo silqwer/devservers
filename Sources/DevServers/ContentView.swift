@@ -3,6 +3,7 @@ import SwiftUI
 
 struct ContentView: View {
     @EnvironmentObject private var store: ServerStore
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .system
     @State private var isConfirmingKillAll = false
     @State private var listContentHeight: CGFloat = 0
     @State private var window: NSWindow?
@@ -140,6 +141,38 @@ struct ContentView: View {
 
     // MARK: - Rack base (footer)
 
+    private var languageMenu: some View {
+        Menu {
+            Picker(selection: Binding(get: { language }, set: { newValue in
+                language = newValue
+                newValue.applyToNextLaunch()
+            })) {
+                Text("System language").tag(AppLanguage.system)
+                Divider()
+                ForEach(AppLanguage.allCases.filter { $0 != .system }) { option in
+                    Text(verbatim: option.nativeName).tag(option)
+                }
+            } label: {
+                EmptyView()
+            }
+            .pickerStyle(.inline)
+        } label: {
+            HStack(spacing: 4) {
+                Image(systemName: "globe")
+                    .font(.system(size: 10, weight: .bold))
+                Text(verbatim: language.badge)
+                    .font(.system(size: 10, weight: .bold, design: .monospaced))
+                    .tracking(1)
+            }
+            .foregroundStyle(Rack.engraved)
+        }
+        .menuStyle(.button)
+        .buttonStyle(HardwareButtonStyle())
+        .menuIndicator(.hidden)
+        .fixedSize()
+        .help("Language")
+    }
+
     private var footer: some View {
         HStack {
             Toggle("ALL PROCS", isOn: $store.showAll)
@@ -152,6 +185,7 @@ struct ContentView: View {
                     ? LocalizedStringKey("Turned off in System Settings › Login Items · click to allow it there")
                     : LocalizedStringKey("Launch DevServers when you log in"))
             Spacer()
+            languageMenu
             // 서버 전원(초록 ⏻)과 헷갈리지 않도록 앱 종료는 회색 ⏏ + QUIT 각인
             Button {
                 NSApplication.shared.terminate(nil)

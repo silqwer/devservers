@@ -3,11 +3,13 @@ import SwiftUI
 @main
 struct DevServersApp: App {
     @StateObject private var store = ServerStore()
+    @AppStorage(AppLanguage.storageKey) private var language: AppLanguage = .system
 
     var body: some Scene {
         MenuBarExtra {
             ContentView()
                 .environmentObject(store)
+                .environment(\.locale, language.locale)
         } label: {
             MenuBarLabel(store: store)
         }

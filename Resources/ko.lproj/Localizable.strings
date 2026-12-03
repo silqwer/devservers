@@ -16,6 +16,8 @@
 "Also show processes that aren't node" = "node 가 아닌 프로세스까지 모두 보기";
 "Launch DevServers when you log in" = "로그인할 때 DevServers 자동 실행";
 "Turned off in System Settings › Login Items · click to allow it there" = "시스템 설정 › 로그인 항목에서 꺼져 있어요 · 누르면 그 화면에서 허용할 수 있어요";
+"Language" = "언어";
+"System language" = "시스템 언어";
 "Quit DevServers (⌘Q) · running servers keep running" = "DevServers 앱 종료 (⌘Q) · 실행 중인 서버는 그대로 유지돼요";
 
 /* 서버 한 줄 */

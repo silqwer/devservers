@@ -1,5 +1,6 @@
 import AppKit
 import DevServersCore
+import ServiceManagement
 import SwiftUI
 
 @MainActor
@@ -9,6 +10,12 @@ final class ServerStore: ObservableObject {
     @Published private(set) var lastUpdated: Date?
     /// 메뉴바 아이콘의 현재 프레임 (전원 켜진 칸 수 + 활동 LED 비트마스크)
     @Published private(set) var iconFrame = RackIcon.Frame(powered: 0, activityMask: 0)
+    /// 같은 네트워크의 다른 기기에서 접속할 때 쓰는 이 맥의 IPv4 주소 (주소 복사 메뉴용)
+    @Published private(set) var networkAddress: String?
+    /// 로그인 시 자동 실행 (시스템 설정의 로그인 항목과 같은 값)
+    @Published private(set) var launchAtLogin = false
+    /// 사용자가 시스템 설정에서 직접 꺼 둬서 macOS 가 승인을 요구하는 상태
+    @Published private(set) var loginItemNeedsApproval = false
     @Published var showAll: Bool {
         didSet {
             UserDefaults.standard.set(showAll, forKey: Self.showAllKey)
@@ -46,6 +53,7 @@ final class ServerStore: ObservableObject {
             let result = Self.applyDemoFilter(ServerScanner.scan(includeAll: includeAll))
             await MainActor.run {
                 self.servers = result
+                self.networkAddress = NetworkAddress.localIPv4()
                 self.lastUpdated = Date()
                 self.updateBlinking()
                 self.isScanning = false
@@ -129,6 +137,35 @@ final class ServerStore: ObservableObject {
         iconFrame = RackIcon.Frame(powered: powered, activityMask: mask)
     }
 
+    // MARK: - Launch at login
+
+    /// 시스템 설정에서 바뀌었을 수도 있으므로 패널을 열 때마다 실제 상태를 다시 읽는다.
+    func refreshLoginItemStatus() {
+        let status = SMAppService.mainApp.status
+        launchAtLogin = status == .enabled
+        loginItemNeedsApproval = status == .requiresApproval
+    }
+
+    func setLaunchAtLogin(_ isOn: Bool) {
+        // 사용자가 시스템 설정에서 꺼 둔 경우 앱에서는 다시 켤 수 없어 macOS 가 그 화면에서 허용하도록 요구한다
+        if isOn, loginItemNeedsApproval {
+            SMAppService.openSystemSettingsLoginItems()
+            return
+        }
+        do {
+            if isOn {
+                try SMAppService.mainApp.register()
+            } else {
+                try SMAppService.mainApp.unregister()
+            }
+        } catch {
+            NSLog("DevServers: launch at login change failed: \(error.localizedDescription)")
+        }
+        refreshLoginItemStatus()
+    }
+
+    // MARK: - Actions
+
     func terminateAll() {
         servers.forEach(terminate)
     }
@@ -136,6 +173,11 @@ final class ServerStore: ObservableObject {
     func openInBrowser(port: Int) {
         guard let url = URL(string: "http://localhost:\(port)") else { return }
         NSWorkspace.shared.open(url)
+    }
+
+    func copyToClipboard(_ text: String) {
+        NSPasteboard.general.clearContents()
+        NSPasteboard.general.setString(text, forType: .string)
     }
 
     func revealInFinder(_ server: DevServer) {

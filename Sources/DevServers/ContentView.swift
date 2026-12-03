@@ -27,7 +27,10 @@ struct ContentView: View {
         .background(WindowAccessor { if window !== $0 { window = $0 } })
         .background(HeightReader(RootHeightKey.self))
         .onPreferenceChange(RootHeightKey.self) { fitWindow(toContentHeight: $0) }
-        .onAppear { store.refresh(force: true) }
+        .onAppear {
+            store.refresh(force: true)
+            store.refreshLoginItemStatus()
+        }
         .onDisappear { isConfirmingKillAll = false }
     }
 
@@ -142,6 +145,12 @@ struct ContentView: View {
             Toggle("ALL PROCS", isOn: $store.showAll)
                 .toggleStyle(RockerToggleStyle())
                 .help("Also show processes that aren't node")
+            Toggle("LOGIN", isOn: Binding(get: { store.launchAtLogin }, set: { store.setLaunchAtLogin($0) }))
+                .toggleStyle(RockerToggleStyle())
+                .padding(.leading, 10)
+                .help(store.loginItemNeedsApproval
+                    ? LocalizedStringKey("Turned off in System Settings › Login Items · click to allow it there")
+                    : LocalizedStringKey("Launch DevServers when you log in"))
             Spacer()
             // 서버 전원(초록 ⏻)과 헷갈리지 않도록 앱 종료는 회색 ⏏ + QUIT 각인
             Button {
@@ -164,6 +173,59 @@ struct ContentView: View {
         .padding(.vertical, 6)
         .modifier(Faceplate())
         .clipShape(RoundedRectangle(cornerRadius: 4))
+    }
+}
+
+// MARK: - Port LCD
+
+/// 포트 LCD 창. 클릭하면 브라우저로 열고, 오른쪽 클릭하면 주소를 복사하는 메뉴가 뜬다.
+struct PortDisplay: View {
+    @EnvironmentObject private var store: ServerStore
+    let server: DevServer
+    let port: Int
+    @State private var isShowingCopied = false
+    @State private var copiedResetTask: Task<Void, Never>?
+
+    var body: some View {
+        let portText = String(port)
+        let localURL = "http://localhost:\(portText)"
+
+        Button { store.openInBrowser(port: port) } label: {
+            // 글자 수가 달라도 폭이 흔들리지 않도록 원래 포트 텍스트 자리를 유지한다
+            LCD(text: ":\(portText)")
+                .opacity(isShowingCopied ? 0 : 1)
+                .overlay { if isShowingCopied { LCD(text: "COPIED").fixedSize() } }
+        }
+        .buttonStyle(.plain)
+        .help("Open http://localhost:\(portText)\nRight-click to copy the address")
+        .contextMenu {
+            Button("Copy \(localURL)") { copy(localURL) }
+
+            if let address = store.networkAddress {
+                let networkURL = "http://\(address):\(portText)"
+                if server.networkPorts.contains(port) {
+                    Button("Copy \(networkURL)") { copy(networkURL) }
+                } else {
+                    // localhost 에서만 듣는 서버는 다른 기기에서 열리지 않으므로 복사 대신 이유를 보여준다
+                    Button("Network address unavailable · listening on localhost only (start with --host)") {}
+                        .disabled(true)
+                }
+            }
+
+            Divider()
+            Button("Open in browser") { store.openInBrowser(port: port) }
+        }
+    }
+
+    private func copy(_ text: String) {
+        store.copyToClipboard(text)
+        isShowingCopied = true
+        copiedResetTask?.cancel()
+        copiedResetTask = Task { @MainActor in
+            try? await Task.sleep(for: .seconds(1.2))
+            guard !Task.isCancelled else { return }
+            isShowingCopied = false
+        }
     }
 }
 
@@ -198,11 +260,7 @@ struct ServerRow: View {
                     }
                     HStack(spacing: 5) {
                         ForEach(server.ports, id: \.self) { port in
-                            Button { store.openInBrowser(port: port) } label: {
-                                LCD(text: ":\(String(port))")
-                            }
-                            .buttonStyle(.plain)
-                            .help("Open http://localhost:\(String(port))")
+                            PortDisplay(server: server, port: port)
                         }
                         Text("PID \(String(server.pid))")
                             .font(.system(size: 9.5, weight: .medium, design: .monospaced))

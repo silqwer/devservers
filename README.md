@@ -22,9 +22,11 @@ It's built around a server-rack theme: the menu bar icon lights up one LED per r
 - **Server panel**: each server is shown as a 1U rack unit
   - Project name (`name` from `package.json`, or the folder name), kind (Next.js / Vite / Storybook …), port, PID
   - Click the port display → opens `http://localhost:<port>`
+  - Right-click the port display → copy `http://localhost:<port>` or the network address (`http://192.168.x.x:<port>`) for testing on a phone on the same Wi-Fi. Servers that listen on localhost only (e.g. Vite without `--host`) show why the network address isn't available
   - 🧭 Open in browser · 📁 Reveal in Finder (the tooltip shows the path) · ⏻ Stop server
 - **Stop**: sends `SIGTERM` to the process group, then `SIGKILL` if it's still alive after 3 seconds
 - **Stop all**: stops every listed server after a confirmation strip
+- **LOGIN switch**: launch DevServers when you log in
 - **ALL PROCS switch**: shows only node processes by default; turn it on to list every process that's listening on a TCP port
 - Refreshes when the panel opens and every 3 seconds (scans run in the background)
 - No Dock icon (`LSUIElement`); LED blinking stops when "Reduce motion" is on in System Settings
@@ -45,7 +47,7 @@ brew install --cask silqwer/tap/devservers
 
 Update with `brew upgrade --cask devservers`. The upgrade quits the running app, so open it again afterwards.
 
-To launch it at login, add `/Applications/DevServers.app` under **System Settings → General → Login Items**.
+To launch it at login, turn on the **LOGIN** switch at the bottom of the panel.
 
 ### Manual
 
@@ -63,7 +65,7 @@ cd devservers
 open build/DevServers.app
 ```
 
-To launch it at login, copy `build/DevServers.app` to `/Applications` and add it under **System Settings → General → Login Items**.
+To launch it at login, copy `build/DevServers.app` to `/Applications`, open it from there, and turn on the **LOGIN** switch.
 
 Quit the app with the **⏏ QUIT** button at the bottom right of the panel, or `⌘Q`. Running servers keep running after the app quits.
 

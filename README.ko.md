@@ -22,9 +22,11 @@
 - **서버 목록 패널**: 서버 하나가 1U 랙 장비 한 대로 표시됨
   - 프로젝트명(`package.json`의 `name`, 없으면 폴더명), 종류(Next.js / Vite / Storybook …), 포트, PID
   - 포트 LCD 창 클릭 → `http://localhost:포트` 열기
+  - 포트 LCD 창 오른쪽 클릭 → `http://localhost:포트` 또는 같은 Wi-Fi 의 폰에서 열 네트워크 주소(`http://192.168.x.x:포트`) 복사. localhost 에서만 듣는 서버(`--host` 없이 띄운 Vite 등)는 네트워크 주소를 쓸 수 없는 이유를 보여줌
   - 🧭 브라우저로 열기 · 📁 Finder에서 열기 (툴팁에 경로 표시) · ⏻ 서버 종료
 - **종료**: 프로세스 그룹에 `SIGTERM` → 3초 뒤에도 살아 있으면 `SIGKILL`
 - **전체 종료**: 확인 띠를 거친 뒤 목록의 모든 서버 종료
+- **LOGIN 스위치**: 로그인할 때 DevServers 자동 실행
 - **ALL PROCS 스위치**: 기본은 node 프로세스만, 켜면 LISTEN 중인 모든 프로세스 표시
 - 패널을 열 때와 3초마다 자동 갱신 (스캔은 백그라운드에서 실행)
 - Dock 아이콘 없음 (`LSUIElement`), 시스템 설정의 "동작 줄이기"를 켜면 LED 깜빡임 멈춤
@@ -45,7 +47,7 @@ brew install --cask silqwer/tap/devservers
 
 업데이트는 `brew upgrade --cask devservers`. 업데이트 중에 실행 중인 앱이 종료되므로, 끝나면 다시 열어 준다.
 
-로그인 시 자동 실행하려면 `/Applications/DevServers.app`을 **시스템 설정 → 일반 → 로그인 항목**에 추가한다.
+로그인 시 자동 실행하려면 패널 아래쪽 **LOGIN** 스위치를 켠다.
 
 ### 직접 내려받기
 
@@ -63,7 +65,7 @@ cd devservers
 open build/DevServers.app
 ```
 
-로그인 시 자동 실행하려면 `build/DevServers.app`을 `/Applications`로 복사한 뒤 **시스템 설정 → 일반 → 로그인 항목**에 추가한다.
+로그인 시 자동 실행하려면 `build/DevServers.app`을 `/Applications`로 복사해 거기서 연 뒤 **LOGIN** 스위치를 켠다.
 
 앱 종료는 패널 오른쪽 아래 **⏏ QUIT** 버튼 또는 `⌘Q`. 앱을 꺼도 실행 중인 서버는 그대로 유지된다.
 

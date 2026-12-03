@@ -6,6 +6,8 @@ public struct DevServer: Identifiable, Hashable, Sendable {
     public let pid: Int32
     public let pgid: Int32
     public let ports: [Int]
+    /// 같은 네트워크의 다른 기기(폰 등)에서 접속 가능한 포트. localhost(127.0.0.1, ::1)에서만 듣는 포트는 빠진다.
+    public let networkPorts: Set<Int>
     /// lsof 의 COMMAND 컬럼 (최대 9자로 잘림)
     public let processName: String
     /// `ps -o command=` 전체 실행 명령
@@ -54,6 +56,7 @@ public enum ServerScanner {
                 pid: pid,
                 pgid: info?.pgid ?? pid,
                 ports: listener.ports.sorted(),
+                networkPorts: listener.networkPorts,
                 processName: listener.name,
                 command: command,
                 cwd: cwd,
@@ -146,6 +149,7 @@ public enum ServerScanner {
     struct Listener {
         var name: String
         var ports: Set<Int>
+        var networkPorts: Set<Int> = []
     }
 
     /// `lsof -iTCP -sTCP:LISTEN -n -P` → PID 별로 포트 묶음
@@ -164,8 +168,17 @@ public enum ServerScanner {
 
             let name = String(tokens[0]).replacingOccurrences(of: "\\x20", with: " ")
             result[pid, default: Listener(name: name, ports: [])].ports.insert(port)
+            // 같은 포트를 IPv4/IPv6 로 따로 열기도 하므로, 하나라도 localhost 밖에서 들으면 네트워크 접속 가능
+            if !isLoopback(host: address[..<colon]) {
+                result[pid]?.networkPorts.insert(port)
+            }
         }
         return result
+    }
+
+    /// lsof NAME 의 호스트 부분이 localhost 전용인지. "*"·"0.0.0.0"·"[::]"·실제 IP 는 외부에서도 접속된다.
+    static func isLoopback<S: StringProtocol>(host: S) -> Bool {
+        host.hasPrefix("127.") || host == "[::1]" || host == "localhost"
     }
 
     // MARK: - lsof: cwd

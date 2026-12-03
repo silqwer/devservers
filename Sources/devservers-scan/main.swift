@@ -22,7 +22,8 @@ for s in servers {
         pad(s.projectName, 26),
         s.displayPath
     )
-    print("        └ \(s.command.prefix(120))")
+    let localOnly = s.ports.filter { !s.networkPorts.contains($0) }
+    print("        └ \(s.command.prefix(120))\(localOnly.isEmpty ? "" : "  [localhost only: \(localOnly.map(String.init).joined(separator: ","))]")")
 }
 print("\n\(servers.count) server(s)\(includeAll ? " (all processes)" : " (node only)") · scanned in \(elapsed)ms")
 

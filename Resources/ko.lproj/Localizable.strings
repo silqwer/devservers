@@ -14,10 +14,16 @@
 
 /* 하단 */
 "Also show processes that aren't node" = "node 가 아닌 프로세스까지 모두 보기";
+"Launch DevServers when you log in" = "로그인할 때 DevServers 자동 실행";
+"Turned off in System Settings › Login Items · click to allow it there" = "시스템 설정 › 로그인 항목에서 꺼져 있어요 · 누르면 그 화면에서 허용할 수 있어요";
 "Quit DevServers (⌘Q) · running servers keep running" = "DevServers 앱 종료 (⌘Q) · 실행 중인 서버는 그대로 유지돼요";
 
 /* 서버 한 줄 */
-"Open http://localhost:%@" = "http://localhost:%@ 열기";
+"Open http://localhost:%@\nRight-click to copy the address" = "http://localhost:%@ 열기\n오른쪽 클릭으로 주소 복사";
+
+/* 포트 오른쪽 클릭 메뉴 */
+"Copy %@" = "%@ 복사";
+"Network address unavailable · listening on localhost only (start with --host)" = "네트워크 주소 없음 · localhost 에서만 듣는 중 (--host 로 실행하세요)";
 "Open in browser" = "브라우저로 열기";
 "Reveal in Finder\n%@" = "Finder에서 열기\n%@";
 "Stop server" = "서버 종료";

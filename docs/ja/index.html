@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DevServers — ローカル開発サーバーをメニューバーに</title>
+  <meta name="description" content="next dev · vite · storybook… どのプロジェクトがどのポートで動いているかを macOS のメニューバーからひと目で確認し、ワンクリックで停止できるアプリ。無料・オープンソース。">
+  <link rel="canonical" href="https://silqwer.github.io/devservers/ja/">
+  <link rel="alternate" hreflang="ko" href="https://silqwer.github.io/devservers/">
+  <link rel="alternate" hreflang="en" href="https://silqwer.github.io/devservers/en/">
+  <link rel="alternate" hreflang="ja" href="https://silqwer.github.io/devservers/ja/">
+  <link rel="alternate" hreflang="x-default" href="https://silqwer.github.io/devservers/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DevServers">
+  <meta property="og:url" content="https://silqwer.github.io/devservers/ja/">
+  <meta property="og:title" content="DevServers — 起動中の開発サーバーをメニューバーでまとめて管理">
+  <meta property="og:description" content="next dev · vite · storybook… どのプロジェクトがどのポートで動いているかを macOS のメニューバーからひと目で確認し、ワンクリックで停止できるアプリ。無料・オープンソース。">
+  <meta property="og:image" content="https://silqwer.github.io/devservers/assets/og-image-en.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="DevServers のパネル：起動中の開発サーバーがプロジェクト名とポート付きでラック機器のように並んだ画面">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevServers — 起動中の開発サーバーをメニューバーでまとめて管理">
+  <meta name="twitter:description" content="next dev · vite · storybook… どのプロジェクトがどのポートで動いているかを macOS のメニューバーからひと目で確認し、ワンクリックで停止できるアプリ。無料・オープンソース。">
+  <meta name="twitter:image" content="https://silqwer.github.io/devservers/assets/og-image-en.png">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+  <style>:root { --sans: "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Pretendard", -apple-system, BlinkMacSystemFont, sans-serif; } body { line-break: strict; } h1 { word-break: keep-all; }</style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand engraved" href="#">
+        <svg width="20" height="18" viewBox="0 0 18 16" aria-hidden="true">
+          <g fill="none" stroke="#cfd1d6" stroke-width="1.1">
+            <rect x="2" y="1.3" width="14" height="3.6" rx="1.2"/><rect x="2" y="6.2" width="14" height="3.6" rx="1.2"/><rect x="2" y="11.1" width="14" height="3.6" rx="1.2"/>
+            <path d="M10 3.1h4M10 8h4M10 12.9h4" stroke-linecap="round"/>
+          </g>
+          <g><circle cx="4.4" cy="3.1" r="1.2" fill="#3deb7a"/><circle cx="4.4" cy="8" r="1.2" fill="#3deb7a"/><circle cx="7.2" cy="8" r="1.2" fill="#ff5450"/></g>
+        </svg>
+        DEVSERVERS
+      </a>
+      <div class="top-right">
+        <nav>
+          <a href="#features">機能</a>
+          <a href="#install">インストール</a>
+          <a href="#source">ビルド</a>
+          <a href="https://github.com/silqwer/devservers">GitHub</a>
+        </nav>
+        <div class="lang" aria-label="言語">
+          <a href="../en/" hreflang="en" lang="en">EN</a>
+          <a href="../" hreflang="ko" lang="ko">KO</a>
+          <span aria-current="page">JA</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero wrap">
+      <div class="badge"><span class="led on green"></span> macOS 14+ · 無料 · オープンソース (MIT)</div>
+      <h1>起動しっぱなしの<wbr>開発サーバーを、<br><span class="accent">メニューバーで<wbr>まとめて管理</span></h1>
+      <p class="lead">
+        <code>next dev</code>、<code>vite</code>、<code>storybook</code>… どのプロジェクトのサーバーが何番ポートで動いているかを確認して、ワンクリックで停止できます。
+      </p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/silqwer/devservers/releases/latest/download/DevServers.zip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>
+          ダウンロード <span class="sub">DevServers.zip</span>
+        </a>
+        <a class="btn" href="https://github.com/silqwer/devservers">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.7 5.39-5.27 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub で見る
+        </a>
+        <a class="btn coffee" href="https://buymeacoffee.com/silqwers">
+          <span aria-hidden="true">☕</span>
+          Buy me a coffee
+        </a>
+      </div>
+      <div class="meta">ユニバーサル：Apple Silicon · Intel · 約 400 KB</div>
+
+      <div class="showcase">
+        <div class="menubar" aria-label="メニューバーのプレビュー">
+          <span class="fake"></span><span class="fake"></span>
+          <img src="../assets/menubar.gif" alt="メニューバーのラックアイコン：サーバーが起動するたびに緑の LED が増え、赤いアクティビティ LED が点滅する">
+          <span class="fake"></span>
+        </div>
+        <div class="caption">サーバーが起動するたびにラックが点灯し、CPU を使うほど赤い LED が速く点滅します。</div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>サーバー 1 つ = ラック機器 1 台</h2>
+        <p class="section-sub">メニューバーのアイコンをクリックすると、起動中のサーバーが 1U ラック機器のように並びます。</p>
+
+        <div class="panel" aria-label="DevServers パネルのプレビュー">
+          <div class="panel-bar">
+            <span class="engraved panel-title">DEVSERVERS</span>
+            <span class="lcd">02U</span>
+            <span class="spacer"></span>
+            <span class="hw" title="再読み込み"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66L20 8.5"/><path d="M20 3.5v5h-5"/></svg></span>
+            <span class="hw text danger">Stop all</span>
+          </div>
+          <div class="panel-list">
+            <div class="unit">
+              <div class="ear"><span class="screw"></span><span class="screw"></span></div>
+              <div class="plate srv">
+                <div class="leds"><span class="led on green"></span><span class="led on amber blink"></span></div>
+                <div class="srv-info">
+                  <div class="srv-name"><b>my-blog</b><span class="kind" style="--k:#e6e6e6;">NEXT.JS</span></div>
+                  <div class="srv-meta"><span class="lcd">:3001</span><span class="pid">PID 41230</span></div>
+                </div>
+                <div class="vents"><i></i><i></i><i></i><i></i></div>
+                <div class="hw-group">
+                  <span class="hw" title="ブラウザで開く"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+                  <span class="hw" title="Finder で表示"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                  <span class="hw power" title="サーバーを停止"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></svg></span>
+                </div>
+              </div>
+              <div class="ear"><span class="screw"></span><span class="screw"></span></div>
+            </div>
+            <div class="unit">
+              <div class="ear"><span class="screw"></span><span class="screw"></span></div>
+              <div class="plate srv">
+                <div class="leds"><span class="led on green"></span><span class="led on amber blink fast"></span></div>
+                <div class="srv-info">
+                  <div class="srv-name"><b>landing-page</b><span class="kind" style="--k:#b88cff;">VITE</span></div>
+                  <div class="srv-meta"><span class="lcd">:5173</span><span class="pid">PID 41388</span></div>
+                </div>
+                <div class="vents"><i></i><i></i><i></i><i></i></div>
+                <div class="hw-group">
+                  <span class="hw" title="ブラウザで開く"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></span>
+                  <span class="hw" title="Finder で表示"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>
+                  <span class="hw power" title="サーバーを停止"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v8"/><path d="M6.4 6.4a8 8 0 1 0 11.2 0"/></svg></span>
+                </div>
+              </div>
+              <div class="ear"><span class="screw"></span><span class="screw"></span></div>
+            </div>
+          </div>
+          <div class="panel-bar">
+            <span class="rocker"><span class="rocker-knob"></span></span>
+            <span class="led"></span>
+            <span class="engraved small">ALL PROCS</span>
+            <span class="rocker" style="margin-left:10px;"><span class="rocker-knob"></span></span>
+            <span class="led"></span>
+            <span class="engraved small">LOGIN</span>
+            <span class="spacer"></span>
+            <span class="hw text"><svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><path d="M12 4 3 15h18z"/><rect x="3" y="17.5" width="18" height="3" rx="1"/></svg><span class="engraved small">QUIT</span></span>
+          </div>
+        </div>
+        <p class="panel-caption">🧭 ブラウザで開く · 📁 Finder で表示 · ⏻ サーバーを停止 — 電源ボタンはマウスを乗せると赤に変わります。</p>
+
+        <div class="grid" style="margin-top:16px;">
+          <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
+            <h3><span class="led on green"></span>どのプロジェクトかすぐわかる</h3>
+            <p><code>package.json</code> の名前（なければフォルダ名）と、Next.js・Vite・Storybook などの種類を表示します。</p>
+          </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
+
+          <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
+            <h3><span class="lcd" style="font-size:12px;">:5173</span>ポートをクリックでブラウザへ</h3>
+            <p>ポート表示をクリックすると <code>localhost:ポート</code> が開きます。右クリックでアドレスをコピー。同じ Wi-Fi のスマホで確認するためのネットワークアドレス（<code>192.168.x.x:ポート</code>）もコピーできます。</p>
+          </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
+
+          <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
+            <h3><span class="led on red"></span>きれいに停止</h3>
+            <p>⏻ ボタンはプロセスグループに SIGTERM を送り、3 秒以内に終わらなければ SIGKILL。<code>pnpm dev</code> のような親プロセスまでまとめて片付きます。</p>
+          </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
+
+          <div class="unit feature"><div class="ear"><span class="screw"></span><span class="screw"></span></div><div class="plate">
+            <h3><span class="led on green blink"></span>いつでも最新の状態</h3>
+            <p>パネルを開いたときと 3 秒ごとにバックグラウンドで再スキャン。Dock アイコンなしでメニューバーに静かに常駐し、<b>LOGIN</b> スイッチをオンにするとログイン時に自動で起動します。</p>
+          </div><div class="ear"><span class="screw"></span><span class="screw"></span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>LED の見方</h2>
+        <p class="section-sub">メニューバーのアイコンとパネルは同じルールで光ります。</p>
+        <ul class="legend">
+          <li><span class="led on green"></span><b>緑の電源 LED</b> — サーバーが起動中。メニューバーではサーバーの数だけ上から点灯します（最大 3 つ）。</li>
+          <li><span class="led on red blink"></span><span class="led on amber blink"></span><b>アクティビティ LED</b> — CPU 使用率に合わせて点滅します（メニューバーは赤、パネルはオレンジ）。暇なときは 0.9 秒、忙しいときは 0.07 秒間隔。</li>
+          <li><span class="led on red blink fast"></span><b>赤い電源 LED の点滅</b> — サーバーを停止中です。</li>
+          <li><span class="led"></span><b>消灯した LED</b> — 空きスロット。サーバーがなければ点滅も止まります。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="wrap">
+        <h2>インストール</h2>
+        <p class="section-sub">macOS 14 Sonoma 以降、Apple Silicon・Intel に対応。</p>
+        <h3>Homebrew でインストール</h3>
+        <pre><code>brew install --cask silqwer/tap/devservers</code></pre>
+        <p>セキュリティ警告なしですぐに起動できます。アップデートは <code>brew upgrade --cask devservers</code> — アップデート中にアプリが終了するので、終わったらもう一度開いてください。ログイン時に自動で起動するには、パネル下部の <b>LOGIN</b> スイッチをオンにします。</p>
+        <h3>直接ダウンロード</h3>
+        <ol class="steps">
+          <li><p><a href="https://github.com/silqwer/devservers/releases/latest/download/DevServers.zip"><b>DevServers.zip</b></a> をダウンロードして解凍します。</p></li>
+          <li><p><code>DevServers.app</code> を<b>アプリケーション</b>フォルダに移動します。</p></li>
+          <li><p>アプリを開きます。初回だけ「インターネットからダウンロードされたアプリ」の確認が出るので、<b>開く</b>をクリックします。</p></li>
+          <li><p>メニューバーにラックアイコンが出たら完了。ログイン時に自動で起動するには、パネル下部の <b>LOGIN</b> スイッチをオンにします。</p></li>
+        </ol>
+        <div class="note">
+          <b>安心して使えます。</b> Developer ID で署名し Apple の公証を受けているので、「開発元が未確認」の警告は出ません。ほかのプロセスを調べて停止する必要があるため App Sandbox は使っておらず、Mac App Store ではなく直接配布しています。コードはすべて GitHub で公開しています。<br>アプリの表示は英語・韓国語に対応しています（日本語環境では英語で表示されます）。
+        </div>
+      </div>
+    </section>
+
+    <section id="source">
+      <div class="wrap">
+        <h2>ソースからビルド</h2>
+        <p class="section-sub">Xcode または Swift 5.10 以降のツールチェーンがあればビルドできます。</p>
+<pre><code>git clone https://github.com/silqwer/devservers.git
+cd devservers
+./build.sh                       # build/DevServers.app
+open build/DevServers.app
+
+swift run devservers-scan --all  # スキャン結果をターミナルに表示</code></pre>
+
+        <h2 style="margin-top:36px;">どうやって見つけている？</h2>
+        <p class="section-sub">macOS に標準で入っているコマンドだけを使います。複数の PID をまとめて 1 回で問い合わせるので、1 回のスキャンは約 0.3 秒です。</p>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>手順</th><th>コマンド</th><th>用途</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><code>lsof -iTCP -sTCP:LISTEN -n -P</code></td><td>LISTEN 中のポートと PID</td></tr>
+              <tr><td>2</td><td><code>lsof -a -p &lt;PID…&gt; -d cwd -Fpn</code></td><td>各プロセスの作業ディレクトリ</td></tr>
+              <tr><td>3</td><td><code>&lt;cwd&gt;/package.json</code></td><td>プロジェクト名</td></tr>
+              <tr><td>4</td><td><code>ps -o pid=,pgid=,%cpu=,command=</code></td><td>プロセスグループ · CPU · コマンド → 種類</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="engraved" style="font-size:11px;margin-bottom:8px;">DEVSERVERS</div>
+      MIT License · <a href="https://github.com/silqwer/devservers">github.com/silqwer/devservers</a> · <a href="https://buymeacoffee.com/silqwers">☕ Buy me a coffee</a>
+    </div>
+  </footer>
+</body>
+</html>
